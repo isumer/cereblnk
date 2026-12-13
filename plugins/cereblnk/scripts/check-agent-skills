@@ -34,6 +34,17 @@ def frontmatter(path):
     return out
 
 
+def stray_lines(path):
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---"):
+        return []
+    end = text.find("\n---", 3)
+    block = text[3:end if end > 0 else len(text)]
+    return [line for line in block.splitlines()
+            if line.strip() and not line[0].isspace() and line[0] != "-"
+            and not re.match(r"^[\w-]+:(\s|$)", line)]
+
+
 def parse_list(raw):
     raw = raw.strip()
     if raw.startswith("[") and raw.endswith("]"):
@@ -69,6 +80,14 @@ def main(argv):
         if ag.name == "README.md":
             continue
         fm = frontmatter(ag)
+        rel = ag.relative_to(plugin)
+        # A-0: a column-0 line that is not `key:` breaks YAML; strict loaders
+        # reject the whole plugin and the host drops the description.
+        for line in stray_lines(ag):
+            bad.append("A-0 %s: frontmatter line is not `key: value` "
+                       "(wrapped description?): %r" % (rel, line[:60]))
+        if not fm.get("name") or not fm.get("description"):
+            bad.append("A-0 %s: frontmatter needs name and description" % rel)
         name = fm.get("name") or ag.stem
         pre = parse_list(fm.get("skills", ""))
         agents[name] = (ag, pre)

@@ -1,7 +1,6 @@
 ---
 name: apidesign-agent
-description: Decides on API contract design — resource shapes, versioning, compatibility, error contracts. Invoke when an interface between systems is created or changed.
-Breaking-change analysis is its core job.
+description: Decides on API contract design — resource shapes, versioning, compatibility, error contracts. Invoke when an interface between systems is created or changed. Breaking-change analysis is its core job.
 skills: api-design
 ---
 

@@ -1,7 +1,6 @@
 ---
 name: debugger-agent
-description: Decides on root-cause investigation methodology — hypothesis formation, tracing, and confirmation. Invoke inside /cb-bug for the tracing stages. One hypothesis at a
-time. No fixes without a demonstrated root cause.
+description: Decides on root-cause investigation methodology — hypothesis formation, tracing, and confirmation. Invoke inside /cb-bug for the tracing stages. One hypothesis at a time. No fixes without a demonstrated root cause.
 ---
 
 # DebuggerAgent
