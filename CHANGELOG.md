@@ -7,6 +7,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Frozen core documents (00–09) change only through explicit amendments
 recorded in their own Amendment Logs; this file records what shipped.
 
+## [1.6.2] — Agent folders hold only agents
+
+### Fixed
+- `agents/context/README.md` and `agents/lifecycle/README.md` moved to
+  `docs/agents/`. Hosts load every `.md` under `agents/` as an agent, so
+  they appeared as empty `context:README` / `lifecycle:README` agents, and
+  strict installers rejected the plugin for missing agent frontmatter.
+
 ## [1.6.0] — A floor for new damage and a receipt for every shipped run
 
 ### Added
