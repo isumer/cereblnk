@@ -7,6 +7,17 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Frozen core documents (00–09) change only through explicit amendments
 recorded in their own Amendment Logs; this file records what shipped.
 
+## [1.6.3] — Agent descriptions parse as YAML
+
+### Fixed
+- Seven agent files (compression, evidencecollector, challenger, planner,
+  verifier, apidesign, debugger) wrapped their `description` onto a
+  column-0 continuation line, which is invalid YAML. The host showed
+  them with no description and stricter loaders rejected the whole
+  plugin. Each description is now one line.
+- `check-agent-skills` now fails (A-0) on a column-0 frontmatter line
+  that is not `key: value`, and on an agent without name or description.
+
 ## [1.6.2] — Agent folders hold only agents
 
 ### Fixed

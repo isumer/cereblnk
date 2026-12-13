@@ -1,7 +1,6 @@
 ---
 name: challenger-agent
-description: Constructs the strongest concrete counter-scenario against a decision. Mandatory at verification level 3. Optional at level 2, when the
-orchestrator wants a contrarian pass.
+description: Constructs the strongest concrete counter-scenario against a decision. Mandatory at verification level 3. Optional at level 2, when the orchestrator wants a contrarian pass.
 disallowedTools: Edit, NotebookEdit
 ---
 

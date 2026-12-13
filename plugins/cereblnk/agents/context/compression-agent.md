@@ -1,7 +1,6 @@
 ---
 name: compression-agent
-description: Compresses evidence bundles and Response Block sets to fit a downstream budget WITHOUT losing epistemic labels, evidence references, fact IDs, unknowns, or risks. Invoke when a bundle exceeds a consumer's budget. Also before
-promotion to memory, and before synthesis on long runs (03 §5).
+description: Compresses evidence bundles and Response Block sets to fit a downstream budget WITHOUT losing epistemic labels, evidence references, fact IDs, unknowns, or risks. Invoke when a bundle exceeds a consumer's budget. Also before promotion to memory, and before synthesis on long runs (03 §5).
 disallowedTools: Edit, NotebookEdit
 ---
 
